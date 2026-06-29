@@ -1,0 +1,46 @@
+import 'package:copa/vis%C3%A3o/tela_detalhes.dart';
+import 'package:flutter/material.dart';
+
+import '../modelo/jogador.dart';
+
+class CardJogador extends StatelessWidget {
+  final Jogador jogador;
+
+  const CardJogador({super.key, required this.jogador});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => TelaDetalhes(jogador: jogador),
+          ),
+        );
+      },
+      child: Card(
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12),
+                ),
+                child: Image.asset(
+                  jogador.imagemUrl,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
